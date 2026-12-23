@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "hub": {
+    "id": "dev-apps-hub",
+    "name": "Dev Apps Hub",
+    "icon": "icons/dev-apps-hub.svg"
+  },
+  "apps": [
+    {
+      "id": "s3-hub",
+      "name": "Hub S3",
+      "description": "Buscar e baixar arquivos do S3 em lote, com login SSO. Somente leitura.",
+      "icon": "icons/s3-hub.svg",
+      "launch": "S3Hub.cmd",
+      "preserve": ["S3Hub/data"]
+    },
+    {
+      "id": "localstack-ui",
+      "name": "localstack-ui",
+      "description": "Navegar, enviar, baixar e excluir arquivos nos buckets do LocalStack.",
+      "icon": "icons/localstack-ui.svg",
+      "launch": "iniciar.cmd",
+      "preserve": [".env"]
+    },
+    {
+      "id": "kubeview",
+      "name": "kubectl-ui",
+      "description": "Dashboard desktop para Kubernetes a partir do kubeconfig. Somente leitura.",
+      "icon": "icons/kubeview.svg",
+      "launch": "KubeView.cmd",
+      "preserve": []
+    },
+    {
+      "id": "snyk-report-dash",
+      "name": "snyk-report-dash",
+      "description": "Relatórios e painéis dos resultados do Snyk, rodando localmente.",
+      "icon": "icons/snyk-report-dash.svg",
+      "launch": "iniciar.cmd",
+      "preserve": ["data", ".env"]
+    }
+  ]
+}
