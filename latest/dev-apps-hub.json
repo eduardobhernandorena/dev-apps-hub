@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "id": "dev-apps-hub",
-  "version": "0.2.0",
-  "tag": "dev-apps-hub-v0.2.0",
-  "zipName": "DevAppsHub-portable-0.2.0.zip",
-  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/dev-apps-hub-v0.2.0/DevAppsHub-portable-0.2.0.zip",
-  "zipSize": 158633849,
-  "sha256": "02cb3e9ccf908b66fdc79e2a5a650561cc5f2857053a26ffa5bba48ccfdec0db",
-  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/dev-apps-hub-v0.2.0/DevAppsHub-portable-0.2.0.zip.sha256",
-  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/dev-apps-hub-v0.2.0",
-  "sourceUrl": "https://github.com/eduardobhernandorena/dev-apps-hub-app/releases/tag/v0.2.0",
-  "publishedAt": "2026-12-23T19:54:39Z"
+  "version": "0.3.0",
+  "tag": "dev-apps-hub-v0.3.0",
+  "zipName": "DevAppsHub-portable-0.3.0.zip",
+  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/dev-apps-hub-v0.3.0/DevAppsHub-portable-0.3.0.zip",
+  "zipSize": 158637508,
+  "sha256": "5d60c6f559cbbcdd00469851cecab6cf83894f26400c6862bf2411c734376538",
+  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/dev-apps-hub-v0.3.0/DevAppsHub-portable-0.3.0.zip.sha256",
+  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/dev-apps-hub-v0.3.0",
+  "sourceUrl": "https://github.com/eduardobhernandorena/dev-apps-hub-app/releases/tag/v0.3.0",
+  "publishedAt": "2026-12-23T20:43:50Z"
 }
