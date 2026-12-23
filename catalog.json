@@ -20,7 +20,14 @@
       "description": "Navegar, enviar, baixar e excluir arquivos nos buckets do LocalStack.",
       "icon": "icons/localstack-ui.svg",
       "launch": "iniciar.cmd",
-      "preserve": [".env"]
+      "preserve": [".env"],
+      "run": {
+        "type": "web",
+        "command": "node/node.exe",
+        "args": ["backend/src/index.js"],
+        "url": "http://127.0.0.1:{port}/",
+        "port": { "env": "PORT", "default": 3000 }
+      }
     },
     {
       "id": "kubeview",
@@ -36,7 +43,14 @@
       "description": "Relatórios e painéis dos resultados do Snyk, rodando localmente.",
       "icon": "icons/snyk-report-dash.svg",
       "launch": "iniciar.cmd",
-      "preserve": ["data", ".env"]
+      "preserve": ["data", ".env"],
+      "run": {
+        "type": "web",
+        "command": "node/node.exe",
+        "args": ["--experimental-sqlite", "--env-file=.env", "dist/server/index.js"],
+        "url": "http://127.0.0.1:{port}/admin",
+        "port": { "env": "PORT", "default": 4000 }
+      }
     }
   ]
 }
