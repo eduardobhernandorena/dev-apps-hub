@@ -64,20 +64,23 @@ runs:
         fi
 
         # Manifesto lido pelo Hub (raw.githubusercontent.com, sem limite da API).
-        info="$(gh release view "$tag" --repo "$hub" --json url,publishedAt,assets)"
-        size="$(jq -r --arg n "$zip_name" '.assets[] | select(.name == $n) | .size' <<<"$info")"
+        # As leituras usam o --jq embutido do gh: o jq.exe nativo do runner Windows troca \n por \r\n na saída.
+        size="$(gh release view "$tag" --repo "$hub" --json assets --jq ".assets[] | select(.name == \"$zip_name\") | .size")"
+        page="$(gh release view "$tag" --repo "$hub" --json url --jq .url)"
+        published="$(gh release view "$tag" --repo "$hub" --json publishedAt --jq .publishedAt)"
         sha="$(gh release download "$tag" --repo "$hub" --pattern "$zip_name.sha256" --output - | tr -d '[:space:]')"
         base="https://github.com/$hub/releases/download/$tag"
         manifest="$(jq -n --arg id "$APP_ID" --arg v "$VERSION" --arg tag "$tag" --arg z "$zip_name" --arg base "$base" \
-          --argjson size "$size" --arg sha "$sha" --arg page "$(jq -r .url <<<"$info")" --arg src "$source_url" \
-          --arg at "$(jq -r .publishedAt <<<"$info")" \
+          --argjson size "$size" --arg sha "$sha" --arg page "$page" --arg src "$source_url" --arg at "$published" \
           '{schema: 1, id: $id, version: $v, tag: $tag, zipName: $z, zipUrl: ($base + "/" + $z), zipSize: $size,
-            sha256: $sha, shaUrl: ($base + "/" + $z + ".sha256"), pageUrl: $page, sourceUrl: $src, publishedAt: $at}')"
+            sha256: $sha, shaUrl: ($base + "/" + $z + ".sha256"), pageUrl: $page, sourceUrl: $src, publishedAt: $at}' | tr -d '\r')"
 
         path="latest/$APP_ID.json"
-        current="$(gh api "repos/$hub/contents/$path" 2>/dev/null || echo '{}')"
-        current_sha="$(jq -r '.sha // empty' <<<"$current")"
-        current_version="$(jq -r '.content // empty' <<<"$current" | base64 -d 2>/dev/null | jq -r '.version // empty' 2>/dev/null || true)"
+        current_sha=""
+        current_version=""
+        # Em 404 o gh escreve o JSON de erro na saída padrão; por isso só lê quando o comando dá certo.
+        if out="$(gh api "repos/$hub/contents/$path" --jq .sha 2>/dev/null)"; then current_sha="$out"; fi
+        if out="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$hub/contents/$path" --jq .version 2>/dev/null)"; then current_version="$out"; fi
         if [ "$current_version" = "$VERSION" ]; then
           echo "$path já aponta para $VERSION."
           exit 0
