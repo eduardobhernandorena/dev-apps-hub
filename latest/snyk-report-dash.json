@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "id": "snyk-report-dash",
-  "version": "0.1.8",
-  "tag": "snyk-report-dash-v0.1.8",
-  "zipName": "SnykDashReport-portable-v0.1.8.zip",
-  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/snyk-report-dash-v0.1.8/SnykDashReport-portable-v0.1.8.zip",
-  "zipSize": 39875512,
-  "sha256": "a3beaa3306c71f815436f4434f2fc2f9967772e04212a5488109cd681acf4ed9",
-  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/snyk-report-dash-v0.1.8/SnykDashReport-portable-v0.1.8.zip.sha256",
-  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/snyk-report-dash-v0.1.8",
-  "sourceUrl": "https://github.com/eduardobhernandorena/snyk-report-dash/releases/tag/v0.1.8",
-  "publishedAt": "2026-12-23T19:18:29Z"
+  "version": "0.1.10",
+  "tag": "snyk-report-dash-v0.1.10",
+  "zipName": "SnykDashReport-portable-v0.1.10.zip",
+  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/snyk-report-dash-v0.1.10/SnykDashReport-portable-v0.1.10.zip",
+  "zipSize": 39875511,
+  "sha256": "0518e676b0c16d6e198548047fe794acb65658e547575ecaca800ad76d122544",
+  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/snyk-report-dash-v0.1.10/SnykDashReport-portable-v0.1.10.zip.sha256",
+  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/snyk-report-dash-v0.1.10",
+  "sourceUrl": "https://github.com/eduardobhernandorena/snyk-report-dash/releases/tag/v0.1.10",
+  "publishedAt": "2026-12-23T19:41:15Z"
 }
