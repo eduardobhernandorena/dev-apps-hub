@@ -34,6 +34,9 @@ Requisitos: Windows 10 ou superior. Nenhum app precisa de Node, WSL ou AWS CLI i
 - **Versão anterior:** guarda a versão anterior para voltar com um clique.
 - **Atalhos:** cria atalho na área de trabalho com o ícone do app, que acompanha as atualizações.
 - **Offline:** sem internet, mostra a última lista salva e continua abrindo os apps instalados.
+- **Sem janela de console:** os apps abrem sem o prompt do `cmd`. Os apps web (LocalStack Explorer e Snyk Insights) sobem o servidor em segundo plano e abrem numa janela própria, com tela de carregamento até o servidor responder; fechar a janela encerra o servidor.
+
+![Tela de carregamento de um app web](docs/app-web-carregando.png)
 
 Tudo fica dentro da pasta do Hub: `DevAppsHub\apps\` (apps) e `DevAppsHub\data\` (estado). Para atualizar o próprio Hub, descompacte o zip novo por cima da mesma pasta.
 
