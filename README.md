@@ -23,4 +23,6 @@ Requisitos: Windows 10 ou superior. Nenhum app precisa de Node, WSL ou AWS CLI i
 
 O pipeline de cada app publica `<id>-v<versão>` com o zip e o `<zip>.sha256`. O Hub escolhe a maior versão de cada app e confere o SHA-256 antes de instalar.
 
+A action `.github/actions/publish` (usada pelos pipelines) também grava `latest/<id>.json`, o manifesto com a versão atual, o link do zip e o SHA-256. O Hub lê o catálogo e os manifestos por `raw.githubusercontent.com`, sem usar a API do GitHub, cujo limite de 60 consultas por hora por IP se esgota em redes corporativas.
+
 O `catalog.json` lista os apps, o lançador de cada um (`launch`) e os dados que passam de uma versão para a outra numa atualização (`preserve`). Mudanças no catálogo entram por pull request.

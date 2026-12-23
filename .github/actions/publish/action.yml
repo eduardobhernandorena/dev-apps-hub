@@ -1,0 +1,92 @@
+name: Publicar no Dev Apps Hub
+description: >
+  Publica a release <app-id>-v<version> (zip + .sha256) no repo público dev-apps-hub e atualiza o manifesto
+  latest/<app-id>.json, que o Dev Apps Hub lê sem usar a API do GitHub (o limite de 60 consultas por hora por IP
+  esgota em redes corporativas). Sem token, só registra um aviso. Idempotente: pode rodar em todo push.
+
+inputs:
+  token:
+    description: Token com Contents read/write no dev-apps-hub (secret DEV_APPS_HUB_TOKEN).
+    required: false
+    default: ''
+  app-id:
+    description: Id do app no catalog.json (prefixo da tag).
+    required: true
+  app-name:
+    description: Nome exibido no título da release.
+    required: true
+  version:
+    description: Versão semver, sem "v".
+    required: true
+  zip:
+    description: Caminho do zip. Se não existir neste run, é baixado da release de origem (source-tag).
+    required: true
+  source-tag:
+    description: Tag da release de origem neste repositório (ex. v1.2.3).
+    required: true
+  source-token:
+    description: Token para baixar da release de origem (github.token).
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        SRC_TOKEN: ${{ inputs.source-token }}
+        APP_ID: ${{ inputs.app-id }}
+        APP_NAME: ${{ inputs.app-name }}
+        VERSION: ${{ inputs.version }}
+        ZIP: ${{ inputs.zip }}
+        SRC_TAG: ${{ inputs.source-tag }}
+      run: |
+        set -euo pipefail
+        if [ -z "$GH_TOKEN" ]; then
+          echo "::warning::DEV_APPS_HUB_TOKEN não configurado; publicação no Dev Apps Hub pulada."
+          exit 0
+        fi
+        hub=eduardobhernandorena/dev-apps-hub
+        tag="$APP_ID-v$VERSION"
+        zip_name="$(basename "$ZIP")"
+        source_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$SRC_TAG"
+
+        if gh release view "$tag" --repo "$hub" >/dev/null 2>&1; then
+          echo "A release $tag já existe no Dev Apps Hub."
+        else
+          if [ ! -f "$ZIP" ]; then
+            mkdir -p "$(dirname "$ZIP")"
+            GH_TOKEN="${SRC_TOKEN:-$GH_TOKEN}" gh release download "$SRC_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$zip_name" --dir "$(dirname "$ZIP")"
+          fi
+          sha256sum "$ZIP" | cut -d' ' -f1 > "$ZIP.sha256"
+          gh release create "$tag" "$ZIP" "$ZIP.sha256" --repo "$hub" --title "$APP_NAME v$VERSION" --notes "Release de origem: $source_url"
+        fi
+
+        # Manifesto lido pelo Hub (raw.githubusercontent.com, sem limite da API).
+        info="$(gh release view "$tag" --repo "$hub" --json url,publishedAt,assets)"
+        size="$(jq -r --arg n "$zip_name" '.assets[] | select(.name == $n) | .size' <<<"$info")"
+        sha="$(gh release download "$tag" --repo "$hub" --pattern "$zip_name.sha256" --output - | tr -d '[:space:]')"
+        base="https://github.com/$hub/releases/download/$tag"
+        manifest="$(jq -n --arg id "$APP_ID" --arg v "$VERSION" --arg tag "$tag" --arg z "$zip_name" --arg base "$base" \
+          --argjson size "$size" --arg sha "$sha" --arg page "$(jq -r .url <<<"$info")" --arg src "$source_url" \
+          --arg at "$(jq -r .publishedAt <<<"$info")" \
+          '{schema: 1, id: $id, version: $v, tag: $tag, zipName: $z, zipUrl: ($base + "/" + $z), zipSize: $size,
+            sha256: $sha, shaUrl: ($base + "/" + $z + ".sha256"), pageUrl: $page, sourceUrl: $src, publishedAt: $at}')"
+
+        path="latest/$APP_ID.json"
+        current="$(gh api "repos/$hub/contents/$path" 2>/dev/null || echo '{}')"
+        current_sha="$(jq -r '.sha // empty' <<<"$current")"
+        current_version="$(jq -r '.content // empty' <<<"$current" | base64 -d 2>/dev/null | jq -r '.version // empty' 2>/dev/null || true)"
+        if [ "$current_version" = "$VERSION" ]; then
+          echo "$path já aponta para $VERSION."
+          exit 0
+        fi
+        if [ -n "$current_version" ] && [ "$(printf '%s\n%s\n' "$current_version" "$VERSION" | sort -V | tail -n1)" != "$VERSION" ]; then
+          echo "$path aponta para $current_version, mais nova que $VERSION; mantido."
+          exit 0
+        fi
+        args=(-X PUT "repos/$hub/contents/$path" -f message="chore: $APP_ID v$VERSION" -f content="$(printf '%s\n' "$manifest" | base64 -w0)")
+        if [ -n "$current_sha" ]; then args+=(-f sha="$current_sha"); fi
+        gh api "${args[@]}" >/dev/null
+        echo "$path atualizado para $VERSION."

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "s3-hub",
+  "version": "0.2.1",
+  "tag": "s3-hub-v0.2.1",
+  "zipName": "S3Hub-portable-0.2.1.zip",
+  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/s3-hub-v0.2.1/S3Hub-portable-0.2.1.zip",
+  "zipSize": 159137235,
+  "sha256": "9177bf2727721a7f90f1734edd9f150f527d1e99941c2ae5dcd466385e8eaa3e",
+  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/s3-hub-v0.2.1/S3Hub-portable-0.2.1.zip.sha256",
+  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/s3-hub-v0.2.1",
+  "sourceUrl": "https://github.com/eduardobhernandorena/s3-hub/releases/tag/v0.2.1",
+  "publishedAt": "2026-12-23T19:18:49Z"
+}
