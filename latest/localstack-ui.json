@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "localstack-ui",
+  "version": "0.1.0",
+  "tag": "localstack-ui-v0.1.0",
+  "zipName": "LocalStackUI-portable-0.1.0.zip",
+  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/localstack-ui-v0.1.0/LocalStackUI-portable-0.1.0.zip",
+  "zipSize": 50785135,
+  "sha256": "eba15315774daff65f78ab405aa865362e10bdf45f9307b0d4a940086bdf49df",
+  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/localstack-ui-v0.1.0/LocalStackUI-portable-0.1.0.zip.sha256",
+  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/localstack-ui-v0.1.0",
+  "sourceUrl": "https://github.com/eduardobhernandorena/localstack-ui/releases/tag/v0.1.0",
+  "publishedAt": "2026-12-23T19:17:19Z"
+}
