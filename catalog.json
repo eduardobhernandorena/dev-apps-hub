@@ -16,7 +16,7 @@
     },
     {
       "id": "localstack-ui",
-      "name": "localstack-ui",
+      "name": "LocalStack Explorer",
       "description": "Navegar, enviar, baixar e excluir arquivos nos buckets do LocalStack.",
       "icon": "icons/localstack-ui.svg",
       "launch": "iniciar.cmd",
@@ -24,7 +24,7 @@
     },
     {
       "id": "kubeview",
-      "name": "kubectl-ui",
+      "name": "KubeView",
       "description": "Dashboard desktop para Kubernetes a partir do kubeconfig. Somente leitura.",
       "icon": "icons/kubeview.svg",
       "launch": "KubeView.cmd",
@@ -32,7 +32,7 @@
     },
     {
       "id": "snyk-report-dash",
-      "name": "snyk-report-dash",
+      "name": "Snyk Insights",
       "description": "Relatórios e painéis dos resultados do Snyk, rodando localmente.",
       "icon": "icons/snyk-report-dash.svg",
       "launch": "iniciar.cmd",

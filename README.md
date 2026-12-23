@@ -15,9 +15,9 @@ Requisitos: Windows 10 ou superior. Nenhum app precisa de Node, WSL ou AWS CLI i
 | App | O que faz |
 |---|---|
 | Hub S3 | Buscar e baixar arquivos do S3 em lote, com login SSO. Somente leitura. |
-| localstack-ui | Navegar, enviar, baixar e excluir arquivos nos buckets do LocalStack. |
-| kubectl-ui | Dashboard desktop para Kubernetes a partir do kubeconfig. Somente leitura. |
-| snyk-report-dash | Relatórios e painéis dos resultados do Snyk, rodando localmente. |
+| LocalStack Explorer | Navegar, enviar, baixar e excluir arquivos nos buckets do LocalStack. |
+| KubeView | Dashboard desktop para Kubernetes a partir do kubeconfig. Somente leitura. |
+| Snyk Insights | Relatórios e painéis dos resultados do Snyk, rodando localmente. |
 
 ## Como as releases chegam aqui
 
