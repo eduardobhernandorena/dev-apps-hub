@@ -15,6 +15,14 @@
       "preserve": ["S3Hub/data"]
     },
     {
+      "id": "emr-hub",
+      "name": "EMR Hub",
+      "description": "Acompanhar aplicações, execuções, status e logs dos EMR Studios (QA e PROD), com favoritos e atualização automática. Somente leitura.",
+      "icon": "icons/emr-hub.svg",
+      "launch": "EmrHub.cmd",
+      "preserve": ["EmrHub/data"]
+    },
+    {
       "id": "localstack-ui",
       "name": "LocalStack Explorer",
       "description": "Navegar, enviar, baixar e excluir arquivos nos buckets do LocalStack.",
