@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "id": "emr-hub",
-  "version": "0.1.1",
-  "tag": "emr-hub-v0.1.1",
-  "zipName": "EmrHub-portable-0.1.1.zip",
-  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/emr-hub-v0.1.1/EmrHub-portable-0.1.1.zip",
-  "zipSize": 159173241,
-  "sha256": "bfaf20e598c0b06d4437c8f20edb03c1fddc1ba771ffa38df25c2dfc419bfc90",
-  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/emr-hub-v0.1.1/EmrHub-portable-0.1.1.zip.sha256",
-  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/emr-hub-v0.1.1",
-  "sourceUrl": "https://github.com/eduardobhernandorena/emr-hub/releases/tag/v0.1.1",
-  "publishedAt": "2026-12-30T12:16:48Z"
+  "version": "0.1.2",
+  "tag": "emr-hub-v0.1.2",
+  "zipName": "EmrHub-portable-0.1.2.zip",
+  "zipUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/emr-hub-v0.1.2/EmrHub-portable-0.1.2.zip",
+  "zipSize": 159173355,
+  "sha256": "7f86fcf407885a3f1b590c9180d23361d7bd9322dd381f099eaa8e843dfe9e70",
+  "shaUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/download/emr-hub-v0.1.2/EmrHub-portable-0.1.2.zip.sha256",
+  "pageUrl": "https://github.com/eduardobhernandorena/dev-apps-hub/releases/tag/emr-hub-v0.1.2",
+  "sourceUrl": "https://github.com/eduardobhernandorena/emr-hub/releases/tag/v0.1.2",
+  "publishedAt": "2026-12-30T12:35:36Z"
 }
